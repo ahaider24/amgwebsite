@@ -8,6 +8,11 @@
       "permanent": true
     },
     {
+      "source": "/medical-seo",
+      "destination": "/plastic-surgeon-seo",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
