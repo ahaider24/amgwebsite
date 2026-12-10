@@ -902,7 +902,7 @@ nav#nav .drop-link span{font-family:"Archivo",sans-serif!important;font-size:14p
 .ph{height:78vh;min-height:420px}.ph-cap{left:16px;right:16px;bottom:24px;grid-template-columns:1fr;gap:10px}.dn-faq summary{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.ph{position:relative}}
 </style>
-<style id="motif-scale">/* touch icons */@media(hover:none){.dp-cta .sq.call,.dp-cta .sq.trend{background:transparent!important;transform:none!important;border-radius:8px!important}.dp-cta .sq.call path,.dp-cta .sq.trend path{stroke-dashoffset:0!important;transition:none!important}.dp-cta .lb span{transition:none!important}}/* end touch icons */@media(max-width:700px){.dn-dark{transform:none!important}}.dn-dark{transform:scale(var(--cls,1));transform-origin:50% 0;will-change:transform}@media(prefers-reduced-motion:reduce){.dn-dark{transform:none}}</style>
+<style id="motif-scale">@media(max-width:700px){.dn-dark{transform:none!important}}.dn-dark{transform:scale(var(--cls,1));transform-origin:50% 0;will-change:transform}@media(prefers-reduced-motion:reduce){.dn-dark{transform:none}}</style>
 <style id="motif-fireice">
 .dp-cta:not(.alt):not(.lite),nav#nav .nav-cta.dp-cta{background:linear-gradient(120deg,#FFC531 0%,#FF7A1A 38%,#FF3D1C 72%,#D81E2C 100%)!important;box-shadow:0 14px 30px rgba(255,77,28,.32)}
 nav#nav .nav-cta.dp-cta{box-shadow:none}
@@ -1081,5 +1081,13 @@ nav#nav .nav-cta.dp-cta{border-radius:15px!important}nav#nav .nav-cta.dp-cta .sq
 <script defer src="/amg-pack.v1.js" data-amg-pack="v1"></script>
 
 <script>(function(){var e=document.querySelector('.dn-dark');if(!e||matchMedia('(prefers-reduced-motion: reduce)').matches)return;function run(){var h=innerHeight,r=e.getBoundingClientRect(),p=Math.max(0,Math.min(1,(h-r.top)/(h*.6)));e.style.setProperty('--cls',(.9+.1*p).toFixed(4))}run();addEventListener('scroll',run,{passive:true});addEventListener('resize',run)})();</script>
+<style id="motif-touchdraw">
+.dp-cta.h .sq.call,.dp-cta.h .sq.trend{background:transparent!important}
+.dp-cta.h .sq.call path,.dp-cta.h .sq.trend path{stroke-dashoffset:0!important}
+</style>
+<script>(function(){if(!matchMedia('(hover:none)').matches||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var a=e.target;clearTimeout(a._t);if(e.isIntersecting){a._t=setTimeout(function(){a.classList.add('h')},350)}else{a.classList.remove('h')}})},{threshold:.7});
+function go(){document.querySelectorAll('a.dp-cta').forEach(function(a){io.observe(a)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})()</script>
 </body>
 </html>

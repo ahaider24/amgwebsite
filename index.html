@@ -829,9 +829,6 @@ nav#nav .nav-burger{margin-left:6px;padding:8px 6px}nav#nav .logo{font-size:19px
 .scene,.dp-split{padding:64px 0!important}
 .dp-card{min-height:0!important}}
 /* end phone pass */
-/* touch icons */
-@media(hover:none){.dp-cta .sq.call,.dp-cta .sq.trend{background:transparent!important;transform:none!important;border-radius:8px!important}.dp-cta .sq.call path,.dp-cta .sq.trend path{stroke-dashoffset:0!important;transition:none!important}.dp-cta .lb span{transition:none!important}}
-/* end touch icons */
 /* phone answer windows */
 @media(max-width:700px){
 .cl-scale{transform:none!important}
@@ -1442,5 +1439,13 @@ function fit(){if(pin)pin.style.setProperty('--fdtop',Math.min(0,innerHeight-pin
 function run(){var h=innerHeight;sc.forEach(function(e){var r=e.getBoundingClientRect(),p=Math.max(0,Math.min(1,(h-r.top)/(h*.6)));e.style.setProperty('--cls',(.9+.1*p).toFixed(4))})}
 fit();run();addEventListener('resize',function(){fit();run()});addEventListener('scroll',run,{passive:true});addEventListener('load',fit)})();</script>
 <script>(function(){if(!matchMedia('(hover:none) and (pointer:coarse)').matches)return;document.querySelectorAll('a.dp-cta[href*="calendar.app.google"]').forEach(function(a){a.href='tel:+15595505474';a.removeAttribute('target')})})();</script>
+<style id="motif-touchdraw">
+.dp-cta.h .sq.call,.dp-cta.h .sq.trend{background:transparent!important}
+.dp-cta.h .sq.call path,.dp-cta.h .sq.trend path{stroke-dashoffset:0!important}
+</style>
+<script>(function(){if(!matchMedia('(hover:none)').matches||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var a=e.target;clearTimeout(a._t);if(e.isIntersecting){a._t=setTimeout(function(){a.classList.add('h')},350)}else{a.classList.remove('h')}})},{threshold:.7});
+function go(){document.querySelectorAll('a.dp-cta').forEach(function(a){io.observe(a)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})()</script>
 </body>
 </html>
