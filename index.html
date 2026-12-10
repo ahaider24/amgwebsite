@@ -1045,8 +1045,10 @@ nav#nav .drop-link span{font-family:"Archivo",sans-serif!important;font-size:14p
 (function(){var s=document.querySelector('.aa-stage');if(!s)return;var w=s.querySelectorAll('.aa-win'),b=s.querySelectorAll('.aa-tabs button'),i=0,t;
 function show(n){i=n;w.forEach(function(e,k){e.classList.toggle('on',k===n)});b.forEach(function(e,k){e.setAttribute('aria-selected',k===n)})}
 function auto(){t=setInterval(function(){show((i+1)%w.length)},6000)}
-b.forEach(function(e,k){e.addEventListener('click',function(){clearInterval(t);show(k)})});
-if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)auto();})();
+var ok=!window.matchMedia('(prefers-reduced-motion: reduce)').matches,r;
+b.forEach(function(e,k){e.addEventListener('click',function(){clearInterval(t);clearTimeout(r);show(k);if(ok)r=setTimeout(auto,6000)})});
+s.addEventListener('mouseenter',function(){clearInterval(t);clearTimeout(r)});s.addEventListener('mouseleave',function(){clearInterval(t);clearTimeout(r);if(ok)auto()});
+if(ok)auto();})();
 </script>
 <!-- HERO-DP END -->
 
