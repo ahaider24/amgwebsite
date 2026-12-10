@@ -815,6 +815,34 @@ nav#nav .nav-burger{margin-left:6px;padding:8px 6px}nav#nav .logo{font-size:19px
 .aa-tabs{flex-wrap:wrap}
 }
 /* end grok + phone pass */
+/* transitions pass */
+.fd-wrap{position:relative}
+.fd-pin{position:sticky;top:var(--fdtop,0px);z-index:0}
+.flows.fd-rise{position:relative;z-index:2;background:#16181B!important;margin-top:46vh;padding-top:8px!important}
+.flows.fd-rise .flows-inner{background:transparent!important;box-shadow:none!important}
+.fd-cap{position:absolute;left:0;right:0;bottom:calc(100% - 1px);width:100%;height:46vh;display:block}
+.cl-scale{transform:scale(var(--cls,1));transform-origin:50% 0;will-change:transform}
+@media(max-width:900px){.fd-cap{height:26vh}.flows.fd-rise{margin-top:26vh}}
+@media(prefers-reduced-motion:reduce){.fd-pin{position:static}.cl-scale{transform:none}}
+/* end transitions pass */
+/* ba rows */
+.bt{border-bottom:1px solid #D4D8DD;margin:0 -32px}
+.bt-r{display:grid;grid-template-columns:1fr 5fr 6fr;align-items:stretch;border-top:1px solid #D4D8DD;padding:0 32px;transition:background .15s}
+.bt-n{font:500 14px "Archivo",sans-serif;color:#8A93A0;padding:34px 0}
+.bt-a{font:500 clamp(18px,1.9vw,26px)/1.15 "Archivo",sans-serif;letter-spacing:-.02em;color:#6B7280;padding:30px 24px 30px 0;transition:color .2s}
+.bt-b{position:relative;overflow:hidden;font:600 clamp(18px,1.9vw,26px)/1.15 "Archivo",sans-serif;letter-spacing:-.02em;color:#16181B;border-left:1px solid #D4D8DD}
+.bt-t{display:block;padding:30px 28px}
+.bt-clip{position:absolute;inset:0;overflow:hidden;transform:translateY(-101%);transition:transform .7s cubic-bezier(.19,1,.22,1)}
+.bt-in{position:absolute;inset:0;background:#2596BE;color:#fff;transform:translateY(101%);transition:transform .7s cubic-bezier(.19,1,.22,1)}
+.bt-r.dn .bt-clip{transform:translateY(101%)}.bt-r.dn .bt-in{transform:translateY(-101%)}
+.bt-r.nt .bt-clip,.bt-r.nt .bt-in{transition:none}
+.bt-r.on .bt-clip,.bt-r.on .bt-in{transform:none}
+.bt-r.on{background:#E2E4E8}.bt-r.on .bt-a{text-decoration:line-through;text-decoration-thickness:1.5px;color:#8A93A0}
+.bt-hd .bt-a,.bt-hd .bt-b{font:500 14px "Archivo",sans-serif;letter-spacing:0;padding-top:0;padding-bottom:0;border-left:0}.bt-hd .bt-b{color:#2596BE}.bt-hd .bt-t{padding:14px 28px}.bt-hd .bt-a{padding:14px 0}.bt-hd{border-top:0}
+@media(max-width:700px){.bt{margin:0 -16px}.bt-r{grid-template-columns:1fr 1fr;padding:0 16px}.bt-n{display:none}.bt-a{padding:18px 12px 18px 0;font-size:16px}.bt-t{padding:18px 0 18px 14px}.bt-b{font-size:16px}.bt-hd .bt-t{padding:12px 0 12px 14px}}
+@media(hover:none){.bt-clip{display:none}.bt-b{box-shadow:inset 3px 0 0 #2596BE}}
+@media(prefers-reduced-motion:reduce){.bt-clip,.bt-in{transition:none}}
+/* end ba rows */
 /* ba table */
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .ba-h{font:500 14px "Archivo",sans-serif;color:#6B7280;padding:0 0 14px}.ba-h.w{color:#2596BE}
@@ -1163,15 +1191,15 @@ if(ok)auto();})();
 <!-- ============ FIVE AI WORKFLOWS ============ -->
 
 <!-- ============ 03 / BEFORE AND AFTER (draft: right column is live homepage text; left column and labels are placeholders for Amir) ============ -->
-<section style="padding:90px 0 70px;background:var(--paper)">
+<div class="fd-wrap"><section style="padding:90px 0 70px;background:var(--paper)" class="fd-pin">
   <div class="wrap">
     <div class="chapno rv" style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);margin-bottom:14px">03 / AI in the business</div>
     <h2 class="rv" style="font-family:var(--display);font-weight:430;font-size:clamp(29px,4vw,50px);line-height:1.04;letter-spacing:-.02em;margin-bottom:26px">You want AI in the business, tied to revenue</h2>
-    <div class="ba"><div class="ba-h">Today</div><div class="ba-h w">With AmirGetsLeads</div><div class="ba-a">Intake typed in by hand</div><div class="ba-b">An AI agent handles intake</div><div class="ba-a">New inquiries wait hours for a reply</div><div class="ba-b">Every inquiry gets a reply in minutes</div><div class="ba-a">Quotes take days to write</div><div class="ba-b">Quotes go out the same day</div><div class="ba-a">No predictable way to win new clients</div><div class="ba-b">A steady flow of new sales conversations</div><div class="ba-a">Nobody knows which marketing paid off</div><div class="ba-b">One Monday report showing what brought in revenue</div></div>
+    <div class="bt"><div class="bt-r bt-hd"><span class="bt-n"></span><span class="bt-a">Today</span><span class="bt-b"><span class="bt-t">With AmirGetsLeads</span></span></div><div class="bt-r"><span class="bt-n">01</span><span class="bt-a">Intake typed in by hand</span><span class="bt-b"><span class="bt-t">An AI agent handles intake</span><span class="bt-clip" aria-hidden="true"><span class="bt-in"><span class="bt-t">An AI agent handles intake</span></span></span></span></div><div class="bt-r"><span class="bt-n">02</span><span class="bt-a">New inquiries wait hours for a reply</span><span class="bt-b"><span class="bt-t">Every inquiry gets a reply in minutes</span><span class="bt-clip" aria-hidden="true"><span class="bt-in"><span class="bt-t">Every inquiry gets a reply in minutes</span></span></span></span></div><div class="bt-r"><span class="bt-n">03</span><span class="bt-a">Quotes take days to write</span><span class="bt-b"><span class="bt-t">Quotes go out the same day</span><span class="bt-clip" aria-hidden="true"><span class="bt-in"><span class="bt-t">Quotes go out the same day</span></span></span></span></div><div class="bt-r"><span class="bt-n">04</span><span class="bt-a">No predictable way to win new clients</span><span class="bt-b"><span class="bt-t">A steady flow of new sales conversations</span><span class="bt-clip" aria-hidden="true"><span class="bt-in"><span class="bt-t">A steady flow of new sales conversations</span></span></span></span></div><div class="bt-r"><span class="bt-n">05</span><span class="bt-a">Nobody knows which marketing paid off</span><span class="bt-b"><span class="bt-t">One Monday report showing what brought in revenue</span><span class="bt-clip" aria-hidden="true"><span class="bt-in"><span class="bt-t">One Monday report showing what brought in revenue</span></span></span></span></div></div>
     <p class="rv" style="margin-top:22px"><a href="/ai-workflows" class="dp-link">See the AI workflows we build &rarr;</a></p>
   </div>
 </section>
-<section class="flows">
+<section class="flows fd-rise"><svg class="fd-cap" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><path d="M0 420 L330 78 Q400 0 520 0 L920 0 Q1040 0 1110 78 L1440 420 Z" fill="#16181B"/></svg>
   <div class="wrap">
     <div class="flows-inner rv">
       
@@ -1217,7 +1245,7 @@ if(ok)auto();})();
       <a href="/ai-workflows" class="flows-link">See AI workflows for your business <span class="arr">→</span></a>
     </div>
   </div>
-</section>
+</section></div>
 
 <!-- ============ FAQ ============ -->
 <section class="faq">
@@ -1326,5 +1354,12 @@ if(ok)auto();})();
 <script defer src="index-page.js"></script>
 <script defer src="/amg-pack.v1.js" data-amg-pack="v1"></script>
 
+<script>(function(){if(!matchMedia('(hover:hover)').matches)return;document.querySelectorAll('.bt-r:not(.bt-hd)').forEach(function(r){function side(e){var b=r.getBoundingClientRect();return e.clientY-b.top>b.height/2}
+r.addEventListener('mouseenter',function(e){r.classList.add('nt');r.classList.toggle('dn',side(e));r.classList.remove('on');r.offsetWidth;r.classList.remove('nt');r.classList.add('on')});
+r.addEventListener('mouseleave',function(e){r.classList.toggle('dn',side(e));r.classList.remove('on')})})})();</script>
+<script>(function(){var pin=document.querySelector('.fd-pin'),sc=[].slice.call(document.querySelectorAll('.dp-close .wrap>*:first-child,.aa-stage'));sc.forEach(function(e){e.classList.add('cl-scale')});
+function fit(){if(pin)pin.style.setProperty('--fdtop',Math.min(0,innerHeight-pin.offsetHeight)+'px')}
+function run(){var h=innerHeight;sc.forEach(function(e){var r=e.getBoundingClientRect(),p=Math.max(0,Math.min(1,(h-r.top)/(h*.6)));e.style.setProperty('--cls',(.9+.1*p).toFixed(4))})}
+fit();run();addEventListener('resize',function(){fit();run()});addEventListener('scroll',run,{passive:true});addEventListener('load',fit)})();</script>
 </body>
 </html>
