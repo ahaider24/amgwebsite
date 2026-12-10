@@ -815,6 +815,20 @@ nav#nav .nav-burger{margin-left:6px;padding:8px 6px}nav#nav .logo{font-size:19px
 .aa-tabs{flex-wrap:wrap}
 }
 /* end grok + phone pass */
+/* phone pass */
+.dp-hero-row>*,.dp-grid>*,.dp-close>*{min-width:0}
+@media(max-width:900px){.dp-hero-row,.dp-grid,.dp-close{grid-template-columns:minmax(0,1fr)!important}
+.dp-hero-row{margin-top:28px!important}.dp-hero-copy{padding:22px!important}
+.dp-hero .aa-stage,.aa-stage{min-height:0!important}.dp-hero .aa-win{min-height:0!important}
+.g-body,.g-body.two{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:14px!important}
+.g-q{display:block!important;border-radius:18px!important;padding:10px 14px!important;font-size:14px!important}.g-q svg{display:inline-block;vertical-align:-3px;margin-right:8px}
+.g-nav{overflow:hidden}
+.rc{min-height:0!important;padding:22px!important}.rc-num{padding-bottom:48px!important;font-size:64px!important}
+.rcpt{padding:56px 0!important}
+.svc{min-height:0!important;padding:22px!important}.svc-grid>*:last-child{grid-column:auto!important}
+.scene,.dp-split{padding:64px 0!important}
+.dp-card{min-height:0!important}}
+/* end phone pass */
 /* transitions pass */
 .fd-wrap{position:relative}
 .fd-pin{position:sticky;top:var(--fdtop,0px);z-index:0}
@@ -1361,5 +1375,6 @@ r.addEventListener('mouseleave',function(e){r.classList.toggle('dn',side(e));r.c
 function fit(){if(pin)pin.style.setProperty('--fdtop',Math.min(0,innerHeight-pin.offsetHeight)+'px')}
 function run(){var h=innerHeight;sc.forEach(function(e){var r=e.getBoundingClientRect(),p=Math.max(0,Math.min(1,(h-r.top)/(h*.6)));e.style.setProperty('--cls',(.9+.1*p).toFixed(4))})}
 fit();run();addEventListener('resize',function(){fit();run()});addEventListener('scroll',run,{passive:true});addEventListener('load',fit)})();</script>
+<script>(function(){if(!matchMedia('(hover:none) and (pointer:coarse)').matches)return;document.querySelectorAll('a.dp-cta[href*="calendar.app.google"]').forEach(function(a){a.href='tel:+15595505474';a.removeAttribute('target')})})();</script>
 </body>
 </html>
