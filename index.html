@@ -829,6 +829,28 @@ nav#nav .nav-burger{margin-left:6px;padding:8px 6px}nav#nav .logo{font-size:19px
 .scene,.dp-split{padding:64px 0!important}
 .dp-card{min-height:0!important}}
 /* end phone pass */
+/* touch icons */
+@media(hover:none){.dp-cta .sq.call,.dp-cta .sq.trend{background:transparent!important;transform:none!important;border-radius:8px!important}.dp-cta .sq.call path,.dp-cta .sq.trend path{stroke-dashoffset:0!important;transition:none!important}.dp-cta .lb span{transition:none!important}}
+/* end touch icons */
+/* phone answer windows */
+@media(max-width:700px){
+.cl-scale{transform:none!important}
+.aa-stage .aa-win{height:600px!important;min-height:0!important;overflow:hidden!important;position:relative;border-radius:22px 22px 0 0!important}
+.aa-win .top{display:flex!important;justify-content:center;align-items:center;position:relative;padding:14px 48px!important;font-size:16px!important;margin:0!important}
+.aa-win .top::before{content:"";position:absolute;left:18px;top:50%;width:18px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 6px 0 currentColor;transform:translateY(-4px);opacity:.8}
+.aa-win .top::after{content:"";position:absolute;right:16px;top:50%;width:18px;height:18px;margin-top:-10px;border:2px solid currentColor;border-radius:6px;opacity:.8;box-sizing:border-box}
+.aa-win.gpt::before,.aa-win.cld::before,.aa-win.grk::before,.aa-win.ggl::before{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;z-index:2;pointer-events:none}
+.aa-win.gpt::before,.aa-win.ggl::before{background:linear-gradient(rgba(255,255,255,0),#fff 55%)}
+.aa-win.cld::before{background:linear-gradient(rgba(250,249,245,0),#FAF9F5 55%)}
+.aa-win.grk::before{background:linear-gradient(rgba(250,249,247,0),#FAF9F7 55%)}
+.aa-win.gpt::after,.aa-win.cld::after,.aa-win.grk::after{position:absolute;left:14px;right:14px;bottom:14px;z-index:3;height:48px;box-sizing:border-box;padding:0 18px;display:flex;align-items:center;border-radius:26px;font:400 16px/1 system-ui,-apple-system,sans-serif;color:#8E8E93}
+.aa-win.gpt::after{content:"Ask anything";background:#F4F4F4}
+.aa-win.cld::after{content:"Reply to Claude";background:#fff;border:1px solid #E3DFD4;border-radius:16px;font-family:Georgia,serif}
+.aa-win.grk::after{content:"Ask anything";background:#fff;border:1px solid #E7E5E1}
+.gk-row{display:flex!important;overflow-x:auto;gap:8px!important;margin-right:-16px!important;padding-right:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gk-row::-webkit-scrollbar{display:none}
+.gk-t{flex:0 0 148px;height:132px!important}
+}
+/* end phone answer windows */
 /* transitions pass */
 .fd-wrap{position:relative}
 .fd-pin{position:sticky;top:var(--fdtop,0px);z-index:0}
