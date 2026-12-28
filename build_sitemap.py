@@ -61,6 +61,12 @@ PRIORITY = {
 }
 DEFAULT_PRIORITY = "0.6"
 
+# Pages that stay live but are held out of the sitemap on purpose. The sitemap
+# must not carry a page we do not want indexed right now.
+# /hvac-marketing: Amir, 2026-12-27, "Drop hvac marketing for now". Delete the
+# entry here to bring the page back.
+HELD_OUT = {"/hvac-marketing"}
+
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', re.I)
 
 
@@ -89,6 +95,8 @@ def build() -> str:
         if NOINDEX.search(html):
             continue
         slug = slug_for(path)
+        if slug in HELD_OUT:
+            continue
         entries.append((slug, git_lastmod(path),
                         PRIORITY.get(slug, DEFAULT_PRIORITY)))
     # Highest priority first, then most recently changed. Crawlers do not have
