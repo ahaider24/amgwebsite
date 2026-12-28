@@ -67,6 +67,11 @@ DEFAULT_PRIORITY = "0.6"
 # entry here to bring the page back.
 HELD_OUT = {"/hvac-marketing"}
 
+# Folders whose pages belong in the sitemap. Root pages are always included.
+# Other folders (film/, brand/) hold working files and stay out.
+# ai-search-questions: the question pages, one page per question, published 2026-12-28.
+SECTIONS = ("ai-search-questions",)
+
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', re.I)
 
 
@@ -74,7 +79,7 @@ def git_lastmod(path: Path) -> str:
     """Last commit date touching this file, or today if git has never seen it."""
     try:
         out = subprocess.run(
-            ["git", "-C", str(ROOT), "log", "-1", "--format=%cs", "--", path.name],
+            ["git", "-C", str(ROOT), "log", "-1", "--format=%cs", "--", str(path.relative_to(ROOT))],
             capture_output=True, text=True, timeout=20)
         stamp = out.stdout.strip()
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", stamp):
@@ -85,12 +90,23 @@ def git_lastmod(path: Path) -> str:
 
 
 def slug_for(path: Path) -> str:
-    return "/" if path.stem == "index" else "/" + path.stem
+    """Address of a page: the folder, then the file name, with index standing for its folder."""
+    parts = list(path.relative_to(ROOT).parent.parts)
+    if path.stem != "index":
+        parts.append(path.stem)
+    return "/" + "/".join(parts)
+
+
+def pages():
+    """Every page file the sitemap may list: the root, then each named section."""
+    yield from sorted(ROOT.glob("*.html"))
+    for name in SECTIONS:
+        yield from sorted((ROOT / name).glob("*.html"))
 
 
 def build() -> str:
     entries = []
-    for path in sorted(ROOT.glob("*.html")):
+    for path in pages():
         html = path.read_text(errors="ignore")
         if NOINDEX.search(html):
             continue
