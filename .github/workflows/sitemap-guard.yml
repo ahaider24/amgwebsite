@@ -16,9 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - url: https://amirgetsjobs.com/sitemap.xml
+          - url: https://amirgetsleads.com/sitemap.xml
             expect: "200"
-          - url: https://www.amirgetsjobs.com/sitemap.xml
+          - url: https://www.amirgetsleads.com/sitemap.xml
             expect: "308"
     steps:
       - name: probe
